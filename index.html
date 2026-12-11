@@ -1660,7 +1660,6 @@
 				landed();
 				S.pos.set(0, G, 0);
 				S.yaw = 0;
-				sel.value = i;
 				snap = true;
 				toast('场景：' + s.n)
 			}
@@ -1911,13 +1910,6 @@
 				BracketRight: 'next',
 				BracketLeft: 'prev'
 			});
-			const sel = document.createElement('select');
-			SC.forEach((s, i) => sel.add(new Option((i + 1) + '. ' + s.n, i)));
-			sel.onchange = () => {
-				load(+sel.value);
-				sel.blur()
-			};
-			$('bar').prepend(sel);
 			[
 				['prev', '◀'],
 				['next', '▶'],
